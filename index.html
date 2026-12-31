@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noai,noimageai"><title>ServiceNow CSA study guide</title><style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#10282b;--a:#0b6b5c;--hi:#d8efe6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c1e;--card:#172a2d;--ink:#e4efed;--a:#5fd0b4;--hi:#1f413d;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+main,header{max-width:940px;margin:auto;padding:14px}input,button{font:inherit;padding:9px 14px;border:1px solid var(--a);border-radius:6px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.on{background:var(--a);color:var(--bg)}nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.c{background:var(--card);border-radius:8px;padding:12px 16px;margin:12px 0}img,svg{max-width:100%;height:auto;display:block}img{margin:auto;pointer-events:none}
+.opt{display:block;width:100%;text-align:left;margin:5px 0}.ok{background:#1d8a4b!important;color:#fff}.no{background:#b3362c!important;color:#fff}
+#login{max-width:330px;margin:14vh auto;display:grid;gap:10px}@media print{body{display:none}}</style></head><body>
+<form id="login"><h2>ServiceNow CSA study guide</h2><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Sign in</button><div id="msg" role="alert"></div></form>
+<div id="app" hidden><header><h2>ServiceNow CSA study guide</h2><nav id="mods"></nav><nav id="tabs"></nav></header><main id="view"></main></div>
+<script>
+const D={},$=i=>document.getElementById(i),raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let key,cur,mod=1,tab="Notes";
+const dec=async s=>{const x=raw(s);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.slice(0,12)},key,x.slice(12))))};
+$("login").onsubmit=async e=>{e.preventDefault();$("msg").textContent="Checking…";
+try{const k=await crypto.subtle.importKey("raw",new TextEncoder().encode($("u").value+"\n"+$("p").value),"PBKDF2",false,["deriveKey"]);
+key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:raw("7y+KS/8/N4YVZLt9o42+hg=="),iterations:600000},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+await dec("fOeuEw/59G4+9lT+n7QSjeUJwtYKmhLcwQ1HiE3tPU4=");$("login").hidden=true;$("app").hidden=false;open_(1)}catch{$("msg").textContent="Wrong username or password."}};
+const load=n=>D[n]?Promise.resolve():new Promise((r,j)=>{const s=document.createElement("script");s.src="m"+n+".js";s.onload=r;s.onerror=j;document.body.append(s)});
+async function open_(n){mod=n;bar();$("view").textContent="Loading module "+n+"…";try{await load(n);const m=await dec(D[n]);if(mod!==n)return;cur=m;show()}catch{$("view").textContent="Could not load m"+n+".js. Keep it in the same folder as index.html and select the module again."}}
+function bar(){const mk=(id,list,on,fn)=>{$(id).innerHTML="";list.forEach(([l,v])=>{const b=document.createElement("button");b.textContent=l;if(v===on)b.className="on";b.onclick=()=>fn(v);$(id).append(b)})};
+mk("mods",[1,2,3,4,5].map(i=>["Module "+i,i]),mod,open_);mk("tabs",["Notes","All slides","Quiz"].map(t=>[t,t]),tab,t=>{tab=t;bar();show()})}
+const T=(x,y,s,f)=>{const L=[""];s.split(" ").forEach(w=>{if((L.at(-1)+w).length>17&&L.at(-1))L.push("");L[L.length-1]+=w+" "});return L.map((l,i)=>`<text x="${x}" y="${y+(i-(L.length-1)/2)*17}" text-anchor="middle" dominant-baseline="middle" fill="${f}" font-size="14">${l.trim()}</text>`).join("")};
+const R=(x,y,w,s,h)=>`<rect x="${x}" y="${y}" width="${w}" height="62" rx="8" fill="var(--${h?'a':'hi'})"/>`+T(x+w/2,y+31,s,h?"var(--bg)":"var(--ink)");
+function svg([type,cap,it]){let o="",H;
+if(type==="flow"){H=it.length*86-24;it.forEach((s,i)=>{o+=R(70,i*86,260,s,i===it.length-1);if(i<it.length-1)o+=`<path d="M200 ${i*86+62}v20m-6-7l6 7 6-7" stroke="var(--a)" stroke-width="2" fill="none"/>`})}
+else if(type==="tree"){const k=it.slice(1);H=90+k.length*72;o=R(10,0,180,it[0],1);k.forEach((s,i)=>{const y=82+i*72;o+=`<path d="M40 62V${y+31}H90" stroke="var(--a)" stroke-width="2" fill="none"/>`+R(90,y,260,s)})}
+else{H=it.length*72;it.forEach((s,i)=>{o+=R(20,i*72,360,s)})}
+return `<div class="c"><h4>${cap}</h4><svg viewBox="0 0 400 ${H}" width="400" role="img" aria-label="${cap}: ${it.join(", ")}">${o}</svg></div>`}
+function show(){if(!cur)return;const v=$("view");v.innerHTML=`<h3>Module ${mod}: ${cur.t}</h3>`;
+const add=(h,p=v)=>{const d=document.createElement("div");d.innerHTML=h;p.append(d);return d};
+if(tab==="Notes")add(`<div class="c"><ul>${cur.n.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`+cur.d.map(svg).join(""));
+else if(tab==="All slides"){const s=add('<input placeholder="Search the slides" style="width:90%">').firstChild,box=add("");
+const els=cur.s.map(([i,t],k)=>{const d=add(`<small>Slide ${k+1} of ${cur.s.length}</small><img loading="lazy" alt="Slide ${k+1}" src="data:image/webp;base64,${i}">`,box);d.className="c";return [d,t.toLowerCase()]});
+s.oninput=()=>els.forEach(([d,t])=>d.hidden=!t.includes(s.value.toLowerCase()))}
+else{let done=0,right=0;const score=add("Answer all 15 questions.");score.className="c";
+cur.q.forEach(([q,a,...r],k)=>{const why=r.pop(),d=add(`<b>${k+1}. ${q}</b>`);d.className="c";
+[a,...r].sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{if(d.dataset.x)return;d.dataset.x=1;done++;if(o===a)right++;else b.classList.add("no");d.querySelectorAll("button").forEach(z=>{if(z.textContent===a)z.classList.add("ok")});add(`<i>Solution: ${a}. ${why}</i>`,d);score.textContent=`Score ${right} of ${done} answered (15 questions)`};d.append(b)})})}}
+["contextmenu","copy","cut","dragstart"].forEach(t=>addEventListener(t,e=>{if(e.target.tagName!=="INPUT")e.preventDefault()}));
+addEventListener("keydown",e=>{if(e.key==="F12"||(e.ctrlKey||e.metaKey)&&"usp".includes(e.key.toLowerCase()))e.preventDefault()});
+</script></body></html>
